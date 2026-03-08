@@ -1,0 +1,34 @@
+import React, { useContext, useEffect, useState } from 'react'
+import "./Chat.css"
+import LeftSidebar from '../../Components/LeftSidebar/LeftSidebar.jsx'
+import ChatBox from '../../Components/ChatBox/ChatBox.jsx'
+import RightSidebar from '../../Components/RightSidebar/RightSidebar.jsx'
+import { AppContext } from '../../Context/AppContext.jsx'
+
+const Chat = () => {
+  const { chatData, userData } = useContext(AppContext)
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    if (chatData && userData) {
+      setLoading(false)
+    }
+
+  }, [chatData, userData])
+
+
+  return (
+    <div className='chat'>
+      {
+        loading ? <p className='loading'>Loading...</p> :
+          <div className='chat-container'>
+            <LeftSidebar />
+            <ChatBox />
+            <RightSidebar />
+          </div>
+      }
+    </div >
+  )
+}
+
+export default Chat
